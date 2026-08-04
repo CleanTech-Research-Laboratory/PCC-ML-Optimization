@@ -1,38 +1,45 @@
-## Multi-objective Optimization of Amine-Based Natural Gas-Fired Post-Combustion Carbon Capture Using ML Surrogate Modeling
+# Multi-objective Optimization of Amine-Based Natural Gas-Fired PCC Using ML Surrogate Modeling
 
-[![DOI](https://img.shields.io/badge/DOI-10.1016/j.energy.2026.137890-blue)](https://doi.org/10.1016/j.energy.2026.137890)
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
+This repository contains the code and data associated with the study on optimizing amine-based post-combustion carbon capture (PCC) processes for natural gas-fired power plants. The project integrates rigorous Aspen Plus simulations, machine learning surrogate modeling, and multi-objective optimization to enhance capture performance while minimizing energy consumption.
 
-### Overview
+## Overview
 
-This repository contains the code, datasets, and workflows associated with the paper **"Multi-objective optimization of the amine-based natural gas-fired post-combustion carbon capture process using machine learning surrogate modeling"**. The repository is intended to support transparency and reproducibility.
+Post-combustion carbon capture (PCC) using amine-based absorption is a mature technology for retrofitting existing power plants, yet its performance is highly sensitive to operating conditions and solvent properties. This work presents an integrated framework that combines:
 
-Post-combustion carbon capture (PCC) is critical for retrofitting existing power plants, yet its performance is heavily dependent on complex operating conditions and solvent properties. This project presents an integrated framework combining rigorous Aspen Plus simulation, Machine Learning (ML), and multi-objective optimization (NSGA-II) to enhance PCC performance in natural gas-fired systems.
+- **Rigorous Process Simulation:** A dataset of 4,426 simulation points across five different amines generated via a Python–Aspen interface.
+- **Machine Learning Surrogates:** Evaluation of six ML algorithms (ANN, TabPFN, PSO-XGBoost, PSO-GBR, PSO-CatBoost, PSO-AdaBoost). Artificial Neural Networks (ANN) achieved the most balanced accuracy (R² > 0.993) for predicting CO₂ recovery, purity, and specific energy consumption (SEC), with TabPFN as the second-best performer.
+- **Multi-Objective Optimization:** Coupling ANN and XGBoost surrogates with NSGA-II to explore trade-offs between capture efficiency, purity, and energy demand.
 
-#### Key Highlights
+### Key Findings
 
-- **Comprehensive Dataset:** 4,426 simulation points generated across five different amines via a Python–Aspen interface.
-- **ML Benchmarking:** Evaluation of six algorithms (ANN, TabPFN, PSO-XGBoost, PSO-GBR, PSO-CatBoost, PSO-AdaBoost). ANN achieved the most balanced accuracy ($R^2 > 0.993$) for predicting CO₂ recovery, purity, and specific energy consumption (SEC).
-- **Surrogate-Assisted Optimization:** Coupling ANN and XGBoost surrogates with NSGA-II to explore trade-offs between capture efficiency, purity, and energy demand.
-- **Optimal Performance:** Identified an operating point achieving **97.6% recovery**, **99.1% purity**, and a reduced SEC of **10,914 kJ/kg** (43% energy reduction from baseline).
-- **Solvent Selection:** Diglycolamine (35.9 wt%) identified as the most technically promising solvent among those examined.
+Aspen-validated Pareto solutions demonstrated an average error of less than 10% across all targets in feasible solutions. The optimization identified an optimal operating point achieving:
 
-### Citation
+- **97.6%** CO₂ recovery
+- **99.1%** CO₂ purity
+- **10,914 kJ/kg** specific energy consumption (a 43% reduction from baseline)
 
-If you use this code, dataset, or methodology in your research, please cite our paper:
+Diglycolamine (35.9 wt%) emerged as the most technically promising solvent among those examined for natural gas-fired systems.
 
-```bibtex
-@article{pcc_ml_optimization_2026,
-  title = {Multi-objective optimization of the amine-based natural gas-fired post-combustion carbon capture process using machine learning surrogate modeling},
-  journal = {Energy},
-  volume = {XXX},
-  pages = {137890},
-  year = {2026},
-  issn = {0360-5442},
-  doi = {10.1016/j.energy.2026.137890},
-  url = {https://www.sciencedirect.com/science/article/abs/pii/S0360544226012387},
-  keywords = {Post-combustion carbon capture, Machine learning, Multi-objective optimization, NSGA-II, Amine solvents, Natural gas power plants}
+## Citation
+
+If you use this code, data, or methodology in your research, please cite our paper:
+
+```
+@article{HANIFI2026141133,
+title = {Multi-objective optimization of the amine-based natural gas-fired post-combustion carbon capture process using machine learning surrogate modeling},
+journal = {Energy},
+volume = {355},
+pages = {141133},
+year = {2026},
+issn = {0360-5442},
+doi = {https://doi.org/10.1016/j.energy.2026.141133},
+url = {https://www.sciencedirect.com/science/article/pii/S0360544226012387},
+author = {Kiarash Hanifi and Mohammad Rahmani and Mostafa Haghighi},
+keywords = {Post-combustion carbon capture, Amine-based absorption, Machine learning, ANN, TabPFN, Multi-objective optimization, NSGA-II}
 }
 ```
 
-Note: The **`CodeLibrary.py`** file in this repository has been modified and tailored to meet the specific requirements of this study.
+## Links
+
+- **Paper:** [Multi-objective optimization of the amine-based natural gas-fired post-combustion carbon capture process using machine learning surrogate modeling](https://doi.org/10.1016/j.energy.2026.141133)
+- **License:** [MIT License](LICENSE)
